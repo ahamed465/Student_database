@@ -1,0 +1,64 @@
+#include "header.c"
+void modify(ST** ptr){
+    char op;
+    int r;
+    puts("Available Records");
+    print(*ptr);
+
+    puts("Enter the roll to modify");
+    scanf("%d", &r);
+
+    ST *prv = search(r, *ptr); //if the required roll no is in D address, this return the C addr
+    
+    puts("Modiy Marks Only(M/m)\nModify Name Only(N/n)\nModify Both(B/b)");
+    scanf(" %c", &op);
+
+    if(op<90)
+        op = op^32;
+
+    mod++;
+
+    if(prv==*ptr){
+     switch(op){
+        case 'm':
+            puts("Enter Mark");
+            scanf("%f",&prv->marks);
+            break;
+        case 'n':
+            puts("Enter name");
+            scanf("%s",prv->name);
+            break;
+        case 'b':
+            puts("Enter Name");
+            scanf("%s",prv->name);
+            puts("Enter Mark");
+            scanf("%f",&prv->marks);
+            break;
+        default :
+            printf("Invalid Operation\n");
+            break;
+     }
+    }
+    else{
+     switch(op){
+        case 'm':
+            puts("Enter Mark");
+            scanf("%f",&prv->next->marks);
+            break;
+        case 'n':
+            puts("Enter name");
+            scanf("%s",prv->next->name);
+            break;
+        case 'b':
+            puts("Enter Name");
+            scanf("%s",prv->next->name);
+            puts("Enter Mark");
+            scanf("%f",&prv->next->marks);
+            break;
+        default :
+            printf("Invalid Operation\n");
+            break;
+     }
+    }
+}
+
