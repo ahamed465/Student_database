@@ -21,7 +21,11 @@ void delete(ST** ptr){
             break;
         
         case 'N':
-            search_name(*ptr);
+            int sn = search_name(*ptr);
+            if(sn<=0){
+                puts("Data not Found");
+                return;
+            }
             roll_del(ptr);
             mod++;
             break;
