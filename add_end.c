@@ -16,6 +16,14 @@ void add_end(ST**ptr){
         c=c+1;
      }
     }
+
+    for(int i=0; i<c; i++){
+        rn=search(i+1,*ptr);
+        if(rn==NULL){
+            c=i;
+            break;
+        }
+    }
     temp->roll = c+1;
     
     if(*ptr==NULL){

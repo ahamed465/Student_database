@@ -11,3 +11,16 @@ ST* search(int r, ST* ptr){
     return NULL;
 }
 
+void search_name( ST* ptr){
+    char r[30];
+    puts("Enter Name to delete");
+    scanf("%s", r);
+
+    while(ptr!=0){
+        if(strcmp((ptr->name),r)==0)
+            printf("%d %s %0.2f\n",ptr->roll, ptr->name, ptr->marks);
+        ptr = ptr->next;
+    }
+}
+
+

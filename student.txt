@@ -1,7 +1,1 @@
-1 Ahamed 56.00
-2 Abdullah 87.00
-3 ccc 45.00
-4 ddd 75.00
-5 eee 65.00
-6 fff 95.00
-7 zzz 37.50
+1 abdullah 88.00

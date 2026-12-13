@@ -21,6 +21,9 @@ void save(FILE*, ST*);
 void delete (ST**);
 void modify (ST**);
 ST* search(int, ST*);
+void search_name( ST*);
+void roll_del(ST**);
+
 void close(FILE*, ST*);
 
 ST* sort(ST**);
