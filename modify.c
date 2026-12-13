@@ -8,9 +8,9 @@ void modify(ST** ptr){
     puts("Enter the roll to modify");
     scanf("%d", &r);
 
-    ST *prv = search(r, *ptr); //if the required roll no is in D address, this return the C addr
+    ST *prv = search(r, *ptr); //if the required roll no is in D address, this return the C addr (OR) if the required roll no is in first node it return the hptr.
     
-    puts("Modiy Marks Only(M/m)\nModify Name Only(N/n)\nModify Both(B/b)");
+    puts("Modify Marks Only(M/m)\nModify Name Only(N/n)\nModify Both(B/b)");
     scanf(" %c", &op);
 
     if(op<90)
@@ -18,7 +18,7 @@ void modify(ST** ptr){
 
     mod++;
 
-    if(prv==*ptr){
+    if((prv==*ptr) && mp==0){
      switch(op){
         case 'm':
             puts("Enter Mark");
@@ -44,16 +44,19 @@ void modify(ST** ptr){
         case 'm':
             puts("Enter Mark");
             scanf("%f",&prv->next->marks);
+            mp=0;
             break;
         case 'n':
             puts("Enter name");
             scanf("%s",prv->next->name);
+            mp=0;
             break;
         case 'b':
             puts("Enter Name");
             scanf("%s",prv->next->name);
             puts("Enter Mark");
             scanf("%f",&prv->next->marks);
+            mp=0;
             break;
         default :
             printf("Invalid Operation\n");

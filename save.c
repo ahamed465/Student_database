@@ -8,7 +8,7 @@ void save(FILE*fp, ST*ptr){
      }
     
      while(ptr!=0){
-        fprintf(fp, "%d %s %f\n", ptr->roll, ptr->name, ptr->marks);
+        fprintf(fp, "%d %s %0.2f\n", ptr->roll, ptr->name, ptr->marks);
         ptr=ptr->next;
      }
     }
@@ -16,7 +16,7 @@ void save(FILE*fp, ST*ptr){
     else{
         fseek(fp, 0, 0);
         while(ptr!=0){
-            fprintf(fp, "%d %s %f\n", ptr->roll, ptr->name, ptr->marks);
+            fprintf(fp, "%d %s %0.2f\n", ptr->roll, ptr->name, ptr->marks);
             ptr=ptr->next;    
         }
 

@@ -1,7 +1,7 @@
 #include "header.c"
-int fc=0,mod=0;
+int fc=0,mod=0, mp=0;
 int main(){
-    extern int fc, mod;
+    extern int fc, mod, mp;
     char op;
     ST *hptr=0;
     FILE *fs = fopen("student.txt", "r+");
@@ -39,7 +39,8 @@ int main(){
                break;
            case 'T':
                system("clear");
-               //sort();
+               hptr = sort(&hptr);
+               print(hptr);
                break;
            case 'E':
                system("clear");
