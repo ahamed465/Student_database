@@ -23,7 +23,8 @@ void delete(ST** ptr){
         case 'N':
             int sn = search_name(*ptr);
             if(sn<=0){
-                puts("Data not Found");
+                printf("|%17sDATA NOT FOUND%18s|\n", "","");
+                printf("+----------------+---------------------+----------+\n");
                 return;
             }
             roll_del(ptr);
