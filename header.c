@@ -11,7 +11,9 @@ typedef struct student{
 
 extern int fc;
 extern int mod;
+extern int ppc;
 extern int mp;
+extern int rarr[100];
 
 ST* readfile(FILE*, ST**);//to read the data from the file.
 
@@ -30,6 +32,7 @@ void roll_del(ST**);
 
 //MODIFY
 void modify (ST**);
+void roll_mod(ST**);
 
 //SEARCHING
 ST* search(int, ST*);
@@ -40,9 +43,16 @@ int search_name( ST*);
 void close(FILE*, ST*);
 
 
-//SORTING
+/*SORTING
 ST* sort(ST**);
 ST* mark_sort(ST*);
 ST* name_sort(ST*);
 ST* roll_sort(ST*);
+*/
 
+
+//SORTING
+void sort(ST*);
+void mark_sort(ST*);
+void name_sort(ST*);
+void roll_sort(ST*);

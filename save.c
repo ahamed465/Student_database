@@ -22,6 +22,9 @@ void save(FILE*fp, ST*ptr){
 
     }
     fc=0;
-    puts("FILES SAVED SUCCESSFULLY");
+    printf("+-------------------------------------------------+\n");
+    printf("|%13sFILE SAVED SUCCESSFULLY%13s|\n","","");
+    printf("+-------------------------------------------------+\n");
+
 }
 

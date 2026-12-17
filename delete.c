@@ -2,10 +2,10 @@
 void delete(ST** ptr){
     char op, n[30];
     ST* hptr=*ptr;
-    
+    int sn;    
     system("clear");
     
-    puts("Delete using Roll No(R/r) \nDelete using Name(N/n)");
+    printf("Delete using Roll No(R/r) \nDelete using Name(N/n) \nYour Choice: ");
     scanf(" %c", &op);
 
     puts("Available Records");
@@ -17,18 +17,18 @@ void delete(ST** ptr){
     switch(op){
         case 'R':
             roll_del(ptr);
-            mod++;
+           // mod++;
             break;
         
         case 'N':
-            int sn = search_name(*ptr);
+            sn = search_name(*ptr);
             if(sn<=0){
-                printf("|%17sDATA NOT FOUND%18s|\n", "","");
-                printf("+----------------+---------------------+----------+\n");
+                printf("|%17sData not Found%17s |\n","","");
+                printf("+-------------------------------------------------+\n");
                 return;
             }
             roll_del(ptr);
-            mod++;
+            //mod++;
             break;
     }
 
@@ -39,16 +39,40 @@ void delete(ST** ptr){
 void roll_del(ST **pointr){
     int r;
     char op;
-    puts("Enter the Roll No to delete");
+    printf("Enter the Roll No to delete: ");
     scanf("%d", &r);
     
-    printf("Confirm to Delete (y/n) ?\n");
+    if(ppc>0){
+        int flag = 0;
+        for(int n=0; n<ppc; n++){
+          if(r==rarr[n]){
+              flag=1;
+          }
+        }
+        if(flag==0){
+            printf("Youre Trying to Modify Some Other data\n");
+            return;
+        }
+    }
+
+    printf("Confirm to Delete (y/n): ");
     scanf(" %c", &op);
+
+    mod++;//to indicate the file has been modified.
+
   if(op=='y'){
      ST* hptr = *pointr;
 
-     ST *last = search(r, *pointr); //if the required roll no is in D address, this return the C addr [OR] if the required roll no is in first node return the first node addr
+     ST *last = search(r, *pointr);//if the required roll no is in D address, this return the C addr [OR] if the required roll no is in first node return the first node addr
             
+     if(last ==NULL){
+        printf("+----------------+---------------------+----------+\n");
+        printf("|%16sData not Found%18s |\n","","");
+        printf("+----------------+---------------------+----------+\n");
+        return;        
+     }
+
+
      if((last==*pointr)&& mp==0){
          *pointr = (*pointr)->next;
          free(last);
@@ -67,7 +91,10 @@ void roll_del(ST **pointr){
      }
   }
   else{
-      puts("Delete Cancel");
+      
+      printf("+-------------------------------------------------+\n");
+      printf("|%18sDelete Cancel%18s|\n","","");
+      printf("+-------------------------------------------------+\n");
       return ;
   }
 }

@@ -13,9 +13,9 @@ ST* search(int r, ST* ptr){
 
 int search_name( ST* ptr){
     char r[30];
-    int ppc=0;
+    ppc=0;
 
-    puts("Enter Name to delete");
+    puts("Enter Name to Search");
     scanf("%s", r);
 
     printf("+----------------+---------------------+----------+\n");
@@ -26,14 +26,16 @@ int search_name( ST* ptr){
         if(strcmp((ptr->name),r)==0){
             //printf("%d %s %0.2f\n",ptr->roll, ptr->name, ptr->marks);
             printf("|%-15d |%-20s |%-10.2f|\n", ptr->roll, ptr->name, ptr->marks);
+            rarr[ppc] = ptr->roll;
             ppc++;
         }
         ptr = ptr->next;
     }
 
-    if(ppc==0)
+    if(ppc==0){
         return 0;
-    else {
+    }
+    else{ 
         printf("+----------------+---------------------+----------+\n");
         return 1;
     }

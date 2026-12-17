@@ -1,8 +1,8 @@
 #include "header.c"
 
-ST* sort(ST **ptr){
+void sort(ST *hptr){
     char op;
-    ST* hptr= *ptr;
+
     puts("Sort by Name (N/n)");
     puts("Sort by Marks (M/m)");
     puts("Sort by Roll no (R/r)");
@@ -11,19 +11,19 @@ ST* sort(ST **ptr){
         op= op^32;
     switch(op){
         case 'M':
-            hptr=mark_sort(hptr);
+            mark_sort(hptr);
             mod++;
-            return hptr;
+            return;
             break;
         case 'N':
-            hptr=name_sort(hptr);
+            name_sort(hptr);
             mod++;
-            return hptr;
+            return;
             break;
         case 'R':
-            hptr=roll_sort(hptr);
+            roll_sort(hptr);
             mod++;
-            return hptr;
+            return;
             break;
         default:
             puts("Invalid Operation");
@@ -32,7 +32,7 @@ ST* sort(ST **ptr){
 }
 
 
-ST* mark_sort(ST *ptr){
+void mark_sort(ST *ptr){
     int n=count(ptr),i,j;
     ST *a[n];
     ST *temp;
@@ -56,18 +56,19 @@ ST* mark_sort(ST *ptr){
                 }
         }
 
-    for(i=0; i<n-1; i++)
-        a[i]->next = a[i+1];
-
-    a[n-1]->next = NULL;
-
-    return a[0];
+    printf("+----------------+---------------------+----------+\n");
+    printf("|%-15s |%-20s |%-10s|\n", "ROLL NO","NAME", "MARKS");
+    printf("+----------------+---------------------+----------+\n");
+    for(i=0; i<n; i++){
+        printf("|%-15d |%-20s |%-10.2f|\n", a[i]->roll, a[i]->name, a[i]->marks);
+    }
+    printf("+----------------+---------------------+----------+\n");
 
 }
 
 
 
-ST* name_sort(ST* ptr){
+void name_sort(ST* ptr){
     int n=count(ptr),i,j;
     ST *a[n];
     ST *temp;
@@ -79,7 +80,7 @@ ST* name_sort(ST* ptr){
     }
 
     for(i=0;i<n-1;i++)
-        {
+    {
                 for(j=0;j<n-1-i;j++)
                 {
                         if(strcmp(a[j]->name , a[j+1]->name)>0)
@@ -89,19 +90,22 @@ ST* name_sort(ST* ptr){
                                 a[j+1] = temp;
                         }
                 }
-        }
+    }
 
-    for(i=0; i<n-1; i++)
-        a[i]->next = a[i+1];
+    printf("+----------------+---------------------+----------+\n");
+    printf("|%-15s |%-20s |%-10s|\n", "ROLL NO","NAME", "MARKS");
+    printf("+----------------+---------------------+----------+\n");
 
-    a[n-1]->next = NULL;
+    for(i=0; i<n; i++){
+        printf("|%-15d |%-20s |%-10.2f|\n", a[i]->roll, a[i]->name, a[i]->marks);
+    }
+    printf("+----------------+---------------------+----------+\n");
 
-    return a[0];
 }
 
 
 
-ST* roll_sort(ST *ptr){
+void roll_sort(ST *ptr){
     int n=count(ptr),i,j;
     ST *a[n];
     ST *temp;
@@ -113,7 +117,7 @@ ST* roll_sort(ST *ptr){
     }
 
     for(i=0;i<n-1;i++)
-        {
+    {
                 for(j=0;j<n-1-i;j++)
                 {
                         if((a[j]->roll) > (a[j+1]->roll))
@@ -123,12 +127,15 @@ ST* roll_sort(ST *ptr){
                                 a[j+1] = temp;
                         }
                 }
-        }
+    }
 
-    for(i=0; i<n-1; i++)
-        a[i]->next = a[i+1];
 
-    a[n-1]->next = NULL;
+    printf("+----------------+---------------------+----------+\n");
+    printf("|%-15s |%-20s |%-10s|\n", "ROLL NO","NAME", "MARKS");
+    printf("+----------------+---------------------+----------+\n");
 
-    return a[0];
+    for(i=0; i<n; i++){
+        printf("|%-15d |%-20s |%-10.2f|\n", a[i]->roll, a[i]->name, a[i]->marks);
+    }
+    printf("+----------------+---------------------+----------+\n");
 }
